@@ -1,3 +1,144 @@
-## AWS Environment
+# **AWS Environment**
 
-## AWS setup
+## **AWS setup**
+
+### **AWS Certificate Manager**
+1. 
+
+### **Elastic Beanstalk**
+
+#### **Configure Environment:**
+1. <ins>Environment tier:</ins> = Web server environment
+2. <ins>Application information:</ins>
+    * Application name = qqqqqqq
+3. <ins>Environment information:</ins>
+    * Environment name = Qqqqqqqq-env
+    * Domain = prod-{{co}}-{{app}}-test
+4. <ins>Platform:</ins>
+    * Platform type = Managed platform
+    * Platform = Python
+    * Platform branch = Python 3.11 running on 64bit Amazon Linux 2023
+    * Platform version = 4.1.3 (Recommended)
+5. <ins>Application code:</ins>
+    * Upload your code
+    * Version label = "Ver-"
+    * Public S3 URL = https://{{bucket_name}}.s3.amazonaws.com/{{applicationname}}.zip
+6. <ins>Presets</ins>
+    * Custom configuration
+
+#### **Configure Service Access:**
+1. <ins>Service access:</ins>
+    * Service role = Use an existing service role
+    * Existing service roles = aws-elasticbeanstalk-service-role
+    * EC2 key pair = ec2_key_pair
+
+#### **Set up networking, database, and tags**
+1. <ins>Virtual Private Cloud (VPC):</ins> = vpc-@@@@@@@@@@@ | (111.11.0.0/16)
+2. <ins>Instance settings:</ins>
+    * Public IP address:
+        * [x] Activated
+    * Instance subnets:
+        1. [x] Availability Zone = us-east-1a
+#### **Database**
+1. <ins>skip to Next section</ins>
+#### **Configure instance traffic and scaling**
+1. <ins>Instances:</ins>
+    * Root volume (boot device)
+        1. Root volume type = (Container default)
+        2. Amazon CloudWatch monitoring = 5 minute
+        3. Instance metadata service (IMDS):
+            * [x] Deactivated 
+        4. EC2 security groups
+             * EC2 security groups
+                 1. [x] awseb-e-tiarxemcvp-stack-AWSE
+2. <ins>Capacity:</ins>
+    * Auto scaling group:
+        1. Environment type = Load balanced
+        2. Instances = 
+            * 1 = min
+            * 1 = max
+        3. Fleet composition = Combine purchase options and instances
+        4. Maximum spot price = Default
+        5. Architecture = x86_64
+        6. Instance types = t3.small
+        7. AMI ID = ami-05218d60cd8f94600
+        8. Scaling cooldown = 360 seconds
+        9. Scaling triggers:
+            - Metric: CPUUtilization
+            - Statistic: Average
+            - Unit: Percent
+            - Period: 5 Min
+            - Breach duration: 5 min
+            - Upper threshold: 80
+            - Scale up increment: 1
+            - Lower threshold: 20
+            - Scale down increment: -1
+3. <ins>Load balancer network settings:</ins>
+    * Visibility = Public
+    * Load balancer subnets
+        1. [x] Availability Zone = us-east-1a
+4. <ins>Load Balancer Type:</ins>
+    * Application load balancer
+    * Dedicated
+5. <ins>Listeners:</ins>
+    * Add Listener
+        - Add listener
+            1. Listener port = 443
+            2. Listener protocol = HTTPS
+            3. SSL certificate = *.{{co}}.tech - @@@@@@@-@@@@@-@@@@@-@@@@@@-@@@@@@@@@@@@@@@
+            4. Listener port = 80
+            5. Listener protocol = HTTP
+6. <ins>Processes:</ins>
+    * Add process
+        - Add process
+            1. Name: default
+            2. Port: 80
+            3. Protocol: HTTP
+            4. Health check
+                1. HTTP code: 200
+                2. Path: /
+                3. Timeout: 5 seconds
+                4. Interval: 15 seconds
+                5. HTTP code: 200
+                6. Unhealthy threshold: 5 requests
+                7. Healthy threshold: 3 requests
+                8. Deregistration delay: 20 seconds 
+        - Add process
+            1. Name: secure
+            2. Port: 443
+            3. Protocol: HTTPS
+            4. Health check
+                1. HTTP code: 200
+                2. Path: /
+                3. Timeout: 5 seconds
+                4. Interval: 15 seconds
+                5. HTTP code: 200
+                6. Unhealthy threshold: 5 requests
+                7. Healthy threshold: 3 requests
+                8. Deregistration delay: 20 seconds
+7. <ins>Monitoring:</ins>
+    * Health reporting: Enhanced
+    * CloudWatch Custom Metrics - Instance: CPUSystem
+8. <ins>Managed platform updates:</ins>
+    * Managed updates: 
+        - [x] Activated
+    * Weekly update window:
+        - Sunday at 10:00 UTC <!-- Sunday at 10:00pm Pacific Time -->
+    * Update level: Minor and patch
+    * Instance replacement: 
+        - [x] Activated
+9. <ins>Rolling updates and deployments:</ins>
+    * Deployment policy: All at once
+    * Batch size type: Percentage
+    * Rolling update type: Rolling based on Time 
+    * Batch Size: 1 instance
+    * Minimum capacity: 0 instance
+    * Pause Time: 00:01:00
+    * Ignore health check: False
+    * Health threshold: OK 
+    * Command timeout: 600 seconds
+10. <ins>Platform software:</ins>
+    * Proxy server: Nginx
+    * Environment properties
+        - Name: PYTHONPATH
+        - Value: /var/app/venv/staging-LQM1lest/bin
