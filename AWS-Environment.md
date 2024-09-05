@@ -5,7 +5,7 @@
 ### **AWS Certificate Manager**
 1. 
 
-### **Elastic Beanstalk**
+### **Elastic Beanstalk** ![Elastic Beanstalk](https://img.shields.io/badge/AWS-Elastic%20Beanstalk-success?logo=amazon-aws)
 
 #### **Configure Environment:**
 1. <ins>Environment tier:</ins> = Web server environment
