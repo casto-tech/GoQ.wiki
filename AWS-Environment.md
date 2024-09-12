@@ -3,7 +3,19 @@
 ## **AWS setup**
 
 ### **AWS Certificate Manager**
-1. 
+1. Choose the same region the environment is created
+2. Request
+#### **Request certificate**
+1. Certificate type = Request a public certificate
+#### **Request public certificate**
+1. Domains names:
+    * Fully qualified domain name = *.casto.tech
+#### **Validation method***
+1. [x] DNS validation - recommended
+#### **Key algorithm ***
+1. [x] RSA 2048
+
+
 
 ### **Elastic Beanstalk** ![Elastic Beanstalk](https://img.shields.io/badge/AWS-Elastic%20Beanstalk-success?logo=amazon-aws)
 
