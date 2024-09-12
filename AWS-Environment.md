@@ -57,6 +57,7 @@
         * [x] Activated
     * Instance subnets:
         1. [x] Availability Zone = us-west-2c
+           [x] Availability Zone = us-west-2b
 #### **Database**
 1. <ins>skip to Next section</ins>
 #### **Configure instance traffic and scaling**
@@ -82,7 +83,7 @@
         7. AMI ID = ami-@@@@@@@@@@@@@@@
         8. Scaling cooldown = 300 seconds
         9. Scaling triggers:
-            - Metric: NetworkIn
+            - Metric: NetworkOut
             - Statistic: Average
             - Unit: Bytes
             - Period: 5 Min
@@ -95,6 +96,7 @@
     * Visibility = Public
     * Load balancer subnets
         1. [x] Availability Zone = us-west-2c
+        1. [x] Availability Zone = us-west-2b
 4. <ins>Load Balancer Type:</ins>
     * Application load balancer
     * Dedicated
