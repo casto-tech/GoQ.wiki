@@ -143,7 +143,8 @@
     * S3 Bucket = elasticbeanstalk-us-west-2-@@@@@@@@@@@@
 8. <ins>Monitoring:</ins>
     * Health reporting: Enhanced
-    * CloudWatch Custom Metrics - Instance: CPUSystem
+    * CloudWatch Custom Metrics - Instance: InstanceHealth
+    * CloudWatch Custom Metrics - Environment: InstancesWarning
 8. <ins>Managed platform updates:</ins>
     * Managed updates: 
         - [x] Activated
@@ -155,10 +156,7 @@
 9. <ins>Rolling updates and deployments:</ins>
     * Deployment policy: All at once
     * Batch size type: Percentage
-    * Rolling update type: Rolling based on Time 
-    * Batch Size: 1 instance
-    * Minimum capacity: 0 instance
-    * Pause Time: 00:01:00
+    * Rolling update type: Deactivated 
     * Ignore health check: False
     * Health threshold: OK 
     * Command timeout: 600 seconds
