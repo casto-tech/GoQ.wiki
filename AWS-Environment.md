@@ -20,7 +20,7 @@
 ### **Elastic Beanstalk** ![Elastic Beanstalk](https://img.shields.io/badge/AWS-Elastic%20Beanstalk-success?logo=amazon-aws)
 
 #### **Create application:**
-1. <ins>Configure Environment</ins>
+1. ![Configure Environment]
 #### **Configure Environment:**
 1. <ins>Environment tier:</ins> = Web server environment
 2. <ins>Application information:</ins>
